@@ -227,7 +227,7 @@ details summary{cursor:pointer;color:var(--gold);font-weight:bold;min-height:32p
       <thead><tr><th>Project</th><th>Version</th><th>Released</th><th>What changed</th></tr></thead>
       <tbody id="rel"></tbody>
     </table>
-    <p class="note" id="relnote">Release details as of 6 December 2026. On the live site this table refreshes from GitHub each visit.</p>
+    <p class="note" id="relnote">Release details as of 6 December 2026.</p>
   </div>
 </section>
 
@@ -361,9 +361,12 @@ function drawGrid(){
 }
 drawPlate();renderBoxes();renderRel();
 /* On GitHub Pages this refreshes versions from the GitHub API; where it is blocked, the values above stay. */
-Promise.all(P.map(p=>fetch(`https://api.github.com/repos/${USER}/${p.repo}/releases/latest`).then(r=>r.ok?r.json():null).catch(()=>null)))
+const KEY='relcache1',now=Date.now();let cached=null;
+try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&now-c.t<3600000)cached=c.res;}catch(e){}
+(cached?Promise.resolve(cached):Promise.all(P.map(p=>fetch(`https://api.github.com/repos/${USER}/${p.repo}/releases/latest`).then(r=>r.ok?r.json():null).then(j=>j&&{tag_name:j.tag_name,published_at:j.published_at,name:j.name}).catch(()=>null)))
+  .then(res=>{if(res.some(Boolean)){try{localStorage.setItem(KEY,JSON.stringify({t:now,res}))}catch(e){}}return res;}))
  .then(res=>{let n=0;res.forEach((r,i)=>{if(r&&r.tag_name){if(r.tag_name!==P[i].ver&&r.name)P[i].change=r.name;P[i].ver=r.tag_name;P[i].date=r.published_at;n++;}});
-   if(n){renderRel();document.getElementById('relnote').textContent='Versions and dates refreshed from GitHub just now.';}});
+   if(n){renderRel();document.getElementById('relnote').textContent='Versions and dates are live from GitHub.';}});
 }
 </script>
 </body>
