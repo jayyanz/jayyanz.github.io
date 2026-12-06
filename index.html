@@ -178,7 +178,7 @@ a{color:var(--gold)}a:hover{color:#fff}
 <style>
 .games h2,.latest h2,.about h2{margin:0 0 6px;font-size:clamp(32px,5vw,48px);line-height:1.05;color:#fff;text-wrap:balance}
 .intro{margin:0 0 28px;color:var(--dim);max-width:65ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:22px;align-items:start}
 .box{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);box-shadow:6px 6px 0 #000}
 .box .cap{position:relative;padding:18px 18px 14px;background:linear-gradient(160deg,var(--c1),var(--c2));border-bottom:2px solid #000;overflow:hidden}
 .box .cap::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px)}
@@ -287,6 +287,7 @@ const P=[
   feat:['Portable installer builds the game from your disc and EA’s v1.1 patch','Hor+ widescreen up to 21:9: more court, nothing stretched','4x anti-aliasing, 16x anisotropic filtering, full player detail at any distance','Smooth 60 fps matches, also on 120 Hz, G-Sync and FreeSync'],
   more:['Own sound driver on SDL3: stereo, 5.1 or 7.1','Up to four gamepads with rumble, PlayStation-style default layout','Two roster sets: the shipped rosters, or EA’s patch rosters','Fast loading from network drives','Windows 10/11 menu text and Alt-Tab freezes fixed']},
  {id:'nbalive2001',repo:'ultnbalive2001pub',title:'NBA Live 2001',pub:'EA Sports, 2001',year:'2001',c1:'#1d4fd6',c2:'#0a1440',wip:true,
+  shots:[{src:'shots/nbalive2001-match-widescreen.jpg',w:960,h:540,alt:'A match in widescreen at 1920x1080',cap:'A match in widescreen, 0.3.0 development build'},{src:'shots/nbalive2001-closeup.jpg',w:960,h:540,alt:'Close-up of play at 1920x1080 with texture detail Maximum',cap:'Close-up, texture detail Maximum, 0.3.0 development build'}],
   orig:'DirectX 7, SafeDisc 2',now:'Win 10/11, Direct3D 11',ver:'v0.2.0',date:'2026-12-05',change:'Sound, game pads and rumble through SDL3',
   tag:'SafeDisc 2 and DirectX 7 kept this one off modern Windows. Now it installs portably and runs on its own DirectX 7 replacement.',
   feat:['Portable installer copies the full game from your disc or ISO','Own DirectX 7 on Direct3D 11, texture detail up to Maximum','Original faults fixed: poor match motion, intro movie lines, Alt-Tab','Up to four pads with rumble on dunks, blocks and falls'],
